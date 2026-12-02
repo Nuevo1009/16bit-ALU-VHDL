@@ -185,8 +185,3 @@ details.
 -   Area and resource-utilization analysis
 -   Power optimization
 
-## Author
-
-**Naveen Reddy**\
-B.Tech -- Electronics and Communication Engineering\
-VIT-AP University
