@@ -1,77 +1,90 @@
-# 16-bit Modular ALU Design Using VHDL
+# 16-Bit Modular ALU Using VHDL
 
-A modular 16-bit Arithmetic Logic Unit (ALU) designed in VHDL and verified through GHDL simulation. GTKWave is used to inspect the generated waveform.
+A modular 16-bit Arithmetic Logic Unit (ALU) designed using
+**VHDL-2008** and verified through simulation with **GHDL**. Simulation
+waveforms are inspected using **GTKWave**.
 
-> **Project status:** The latest terminal evidence supplied in the project conversation reports `ALL ALU TOP-LEVEL TESTS PASSED!` at 226 ns. The latest uploaded copy of `tb_alu_top.vhd` available during documentation preparation contains 18 explicit test sections, while the later terminal output is consistent with an updated testbench. Before publishing, make sure the version committed to GitHub is the same 21-test version that produced the latest passing result.
+## Project Overview
+
+This project implements a 16-bit ALU that performs arithmetic, logical,
+shift, and comparison operations. The design is divided into independent
+functional units and integrated through a top-level ALU module.
+
+The project is simulation-based; no physical FPGA board is required.
 
 ## Features
 
-- 16-bit input operands `A` and `B`
-- 4-bit operation selector `sel`
-- 16-bit registered result
-- `zero`, `carry`, and `overflow` status flags
-- Synchronous, active-high reset
-- Separate arithmetic, logic, shifter, and comparator functional units
-- Top-level operation selection and output registration
-- VHDL-2008 design style using `IEEE.STD_LOGIC_1164` and `IEEE.NUMERIC_STD`
-- Simulation with GHDL and waveform inspection with GTKWave
+-   16-bit input operands (`A` and `B`)
+-   4-bit operation selector (`sel`)
+-   Synchronous, active-high reset
+-   Registered 16-bit result
+-   Status flags: Zero, Carry, and Overflow
+-   Modular RTL design with separate functional units
+-   Self-checking VHDL testbenches
+-   Simulation and waveform inspection using GHDL and GTKWave
 
-## Operation table
+## Supported Operations
 
-| `sel` | Operation | Function |
-|---|---|---|
-| `0000` | ADD | `A + B` |
-| `0001` | SUB | `A - B` |
-| `0010` | AND | Bitwise AND |
-| `0011` | OR | Bitwise OR |
-| `0100` | XOR | Bitwise XOR |
-| `0101` | NOT A | Bitwise complement of A |
-| `0110` | Logical left shift | Shift A left by one bit; insert 0 at LSB |
-| `0111` | Logical right shift | Shift A right by one bit; insert 0 at MSB |
-| `1000` | Equal | Return `0001` when A equals B, otherwise `0000` |
-| `1001` | Greater-than | Return `0001` when unsigned A is greater than B |
-| `1010` | Less-than | Return `0001` when unsigned A is less than B |
-| `1011` | Increment | `A + 1` |
-| `1100` | Decrement | `A - 1` |
-| Other | Invalid / reserved | Result defaults to zero |
+   `sel`   Operation      Description
+  -------- -------------- -------------------------------
+   `0000`  ADD            `A + B`
+   `0001`  SUB            `A - B`
+   `0010`  AND            Bitwise AND
+   `0011`  OR             Bitwise OR
+   `0100`  XOR            Bitwise XOR
+   `0101`  NOT A          Bitwise complement of A
+   `0110`  Shift Left     Logical left shift of A by 1
+   `0111`  Shift Right    Logical right shift of A by 1
+   `1000`  Equal          Unsigned comparison: `A = B`
+   `1001`  Greater Than   Unsigned comparison: `A > B`
+   `1010`  Less Than      Unsigned comparison: `A < B`
+   `1011`  Increment      `A + 1`
+   `1100`  Decrement      `A - 1`
 
-## Status flag conventions
+Comparison operations return `0001` when the condition is true and
+`0000` otherwise.
 
-- **Zero:** asserted when the selected 16-bit result equals `0000`.
-- **Carry (ADD):** the carry-out bit of the 17-bit addition.
-- **Carry (SUB):** `1` means no borrow; `0` means borrow.
-- **Carry (INC):** asserted when incrementing `FFFF` wraps to `0000`.
-- **Carry (DEC):** asserted when decrementing a nonzero operand; confirm this convention against the current RTL before relying on it in external documentation.
-- **Overflow:** signed two's-complement overflow for arithmetic operations.
-- For non-arithmetic operations, Carry and Overflow are expected to be zero, according to the agreed design specification.
+## Status Flags
+
+-   **Zero:** Set when the selected 16-bit result is zero.
+-   **Carry:** Indicates arithmetic carry-out or the defined
+    carry/no-borrow condition for the selected arithmetic operation.
+-   **Overflow:** Indicates signed two's-complement overflow for
+    arithmetic operations.
+
+For non-arithmetic operations, Carry and Overflow are cleared.
 
 ## Architecture
 
-The design is divided into four functional units:
+The top-level ALU connects the following functional units:
 
-1. **Arithmetic Unit** — addition, subtraction, increment, and decrement.
-2. **Logic Unit** — AND, OR, XOR, and NOT A.
-3. **Shifter Unit** — one-bit logical left and right shifts.
-4. **Comparator Unit** — unsigned equality, greater-than, and less-than comparisons.
+1.  **Arithmetic Unit** -- addition, subtraction, increment, and
+    decrement.
+2.  **Logic Unit** -- AND, OR, XOR, and NOT.
+3.  **Shifter Unit** -- logical left and right shifts.
+4.  **Comparator Unit** -- equality, greater-than, and less-than
+    comparisons.
+5.  **ALU Top Level** -- decodes the operation selector, selects the
+    functional-unit result, calculates the Zero flag, and registers the
+    result and status flags.
 
-The top-level `alu_top` module decodes `sel`, selects the functional-unit result and flags, and registers the outputs on the rising edge of `clk`. Reset is synchronous and active high.
+## Project Structure
 
-## Repository layout
-
-```text
+``` text
 16bit_ALU_HDL/
 ├── rtl/
+│   ├── alu_top.vhd
 │   ├── arithmetic_unit.vhd
 │   ├── logic_unit.vhd
 │   ├── shifter_unit.vhd
-│   ├── comparator_unit.vhd
-│   └── alu_top.vhd
+│   └── comparator_unit.vhd
 ├── testbench/
+│   ├── tb_alu_top.vhd
 │   ├── tb_arithmetic_unit.vhd
 │   ├── tb_logic_unit.vhd
 │   ├── tb_shifter_unit.vhd
 │   ├── tb_comparator_unit.vhd
-│   └── tb_alu_top.vhd
+│   └── setup_test.vhd
 ├── simulation/
 │   ├── alu_top.ghw
 │   └── alu_top.gtkw
@@ -79,25 +92,33 @@ The top-level `alu_top` module decodes `sel`, selects the functional-unit result
 │   ├── design_specification.md
 │   ├── architecture.md
 │   └── verification_report.md
+├── .gitignore
 └── README.md
 ```
 
-Keep generated GHDL work-library files out of version control. The `.ghw` waveform can be large; include it only if you want reviewers to download the simulation evidence.
+## Tools and Technologies
 
-## Tools
+-   **HDL:** VHDL-2008
+-   **Simulator:** GHDL
+-   **Waveform viewer:** GTKWave
+-   **Editor:** Visual Studio Code
+-   **Version control:** Git and GitHub
 
-- Windows 11
-- GHDL (VHDL-2008 analysis, elaboration, and simulation)
-- GTKWave 3.3.100 (waveform viewer)
-- Visual Studio Code
+## Run the Simulation
 
-## Run the top-level simulation
+Install GHDL and GTKWave, then open a terminal in the project directory.
 
-Open PowerShell in the project `testbench` directory.
+### 1. Move into the testbench directory
 
-### 1. Analyze RTL
+``` powershell
+cd .\testbench
+```
 
-```powershell
+### 2. Analyze the RTL files
+
+Compile the functional units before the top-level design:
+
+``` powershell
 ghdl -a --std=08 ..\rtl\arithmetic_unit.vhd
 ghdl -a --std=08 ..\rtl\logic_unit.vhd
 ghdl -a --std=08 ..\rtl\shifter_unit.vhd
@@ -105,81 +126,67 @@ ghdl -a --std=08 ..\rtl\comparator_unit.vhd
 ghdl -a --std=08 ..\rtl\alu_top.vhd
 ```
 
-### 2. Analyze and elaborate the testbench
+### 3. Analyze and elaborate the top-level testbench
 
-```powershell
+``` powershell
 ghdl -a --std=08 tb_alu_top.vhd
 ghdl -e --std=08 tb_alu_top
 ```
 
-### 3. Run assertions
+### 4. Run the simulation
 
-```powershell
-ghdl -r --std=08 tb_alu_top --assert-level=error
+``` powershell
+ghdl -r --std=08 tb_alu_top --assert-level=error --stop-time=250ns --wave=..\simulation\alu_top.ghw
 ```
 
-A successful run prints:
+The testbench reports whether the top-level ALU tests pass. A successful
+run should display:
 
-```text
+``` text
 ALL ALU TOP-LEVEL TESTS PASSED!
 ```
 
-### 4. Generate a waveform
+### 5. View the waveform in GTKWave
 
-Run for 250 ns:
+Open the generated waveform file:
 
-```powershell
-ghdl -r --std=08 tb_alu_top --wave=..\simulation\alu_top.ghw --stop-time=250ns
+``` text
+simulation/alu_top.ghw
 ```
 
-### 5. Open in GTKWave
+You can also open the saved GTKWave layout:
 
-Use the actual path to your GTKWave executable. For the installation used in this project, the command was:
-
-```powershell
-& "C:\Users\navee\Downloads\gtkwave-3.3.100-bin-win64\gtkwave64\bin\gtkwave.exe" ..\simulation\alu_top.ghw
+``` text
+simulation/alu_top.gtkw
 ```
 
-If your GTKWave installation is in another folder, replace the executable path.
+If GTKWave is available on your system PATH, you can launch it from the
+project root with:
 
-## Suggested waveform signals
-
-Add these top-level signals in GTKWave:
-
-- `clk`
-- `rst`
-- `A[15:0]`
-- `B[15:0]`
-- `sel[3:0]`
-- `result[15:0]`
-- `zero`
-- `carry`
-- `overflow`
-
-Set `A`, `B`, and `result` to hexadecimal for readability. Save the GTKWave layout as `simulation/alu_top.gtkw`.
+``` powershell
+gtkwave .\simulation\alu_top.ghw
+```
 
 ## Verification
 
-The latest terminal screenshot provided for this project reports:
+The design includes separate testbenches for the functional units and a
+top-level integration testbench. The top-level simulation has been run
+successfully, with the testbench reporting:
 
-```text
-tb_alu_top.vhd:360:13:@226ns (report note): ALL ALU TOP-LEVEL TESTS PASSED!
-```
+**ALL ALU TOP-LEVEL TESTS PASSED!**
 
-The accompanying waveform was generated with a 250 ns stop time. The screenshot evidence shows the final edge-case result sequence, including the expected result values for subtraction borrow, increment overflow, and decrement overflow.
+Refer to `documentation/verification_report.md` for the verification
+details.
 
-**Important source consistency check:** The uploaded `tb_alu_top.vhd` copy inspected while preparing this package contained 18 explicit numbered tests and ended at line 300. The newer terminal screenshot reports a message at line 360 and a 226 ns completion time, indicating that the local testbench was subsequently extended. Commit the latest local `tb_alu_top.vhd` that generated the passing 226 ns result, not the older 18-test copy.
+## Future Improvements
 
-## GitHub publishing checklist
+-   FPGA board implementation and hardware validation
+-   Timing analysis and maximum-frequency measurement
+-   Area and resource-utilization analysis
+-   Power optimization
 
-- [ ] Copy these documentation files into the matching project folders.
-- [ ] Ensure the latest 21-test `tb_alu_top.vhd` is committed.
-- [ ] Include all five RTL modules and the testbenches.
-- [ ] Add a `.gitignore` for generated GHDL artifacts.
-- [ ] Add a waveform screenshot to the repository (recommended).
-- [ ] Re-run the commands above from a clean checkout before publishing.
-- [ ] Add a short project description and VHDL/GHDL/GTKWave topics to the GitHub repository.
+## Author
 
-## Suggested repository description
-
-`A modular 16-bit VHDL ALU with arithmetic, logic, shift, and comparison operations, verified using GHDL and GTKWave.`
+**Naveen Reddy**\
+B.Tech -- Electronics and Communication Engineering\
+VIT-AP University
