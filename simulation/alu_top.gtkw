@@ -1,0 +1,31 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Wed Dec 02 07:36:57 2026
+[*]
+[dumpfile] "C:\Users\navee\OneDrive\Desktop\VLSI_Projects\16bit_ALU_HDL\simulation\alu_top.ghw"
+[dumpfile_mtime] "Wed Dec 02 07:34:00 2026"
+[dumpfile_size] 2948
+[savefile] "C:\Users\navee\OneDrive\Desktop\VLSI_Projects\16bit_ALU_HDL\simulation\alu_top.gtkw"
+[timestart] 0
+[size] 1536 793
+[pos] -191 -186
+*-25.038128 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] top.
+[treeopen] top.tb_alu_top.
+[sst_width] 197
+[signals_width] 126
+[sst_expanded] 1
+[sst_vpaned_height] 221
+@22
+#{top.tb_alu_top.result[15:0]} top.tb_alu_top.result[15] top.tb_alu_top.result[14] top.tb_alu_top.result[13] top.tb_alu_top.result[12] top.tb_alu_top.result[11] top.tb_alu_top.result[10] top.tb_alu_top.result[9] top.tb_alu_top.result[8] top.tb_alu_top.result[7] top.tb_alu_top.result[6] top.tb_alu_top.result[5] top.tb_alu_top.result[4] top.tb_alu_top.result[3] top.tb_alu_top.result[2] top.tb_alu_top.result[1] top.tb_alu_top.result[0]
+#{top.tb_alu_top.sel[3:0]} top.tb_alu_top.sel[3] top.tb_alu_top.sel[2] top.tb_alu_top.sel[1] top.tb_alu_top.sel[0]
+#{top.tb_alu_top.b[15:0]} top.tb_alu_top.b[15] top.tb_alu_top.b[14] top.tb_alu_top.b[13] top.tb_alu_top.b[12] top.tb_alu_top.b[11] top.tb_alu_top.b[10] top.tb_alu_top.b[9] top.tb_alu_top.b[8] top.tb_alu_top.b[7] top.tb_alu_top.b[6] top.tb_alu_top.b[5] top.tb_alu_top.b[4] top.tb_alu_top.b[3] top.tb_alu_top.b[2] top.tb_alu_top.b[1] top.tb_alu_top.b[0]
+#{top.tb_alu_top.a[15:0]} top.tb_alu_top.a[15] top.tb_alu_top.a[14] top.tb_alu_top.a[13] top.tb_alu_top.a[12] top.tb_alu_top.a[11] top.tb_alu_top.a[10] top.tb_alu_top.a[9] top.tb_alu_top.a[8] top.tb_alu_top.a[7] top.tb_alu_top.a[6] top.tb_alu_top.a[5] top.tb_alu_top.a[4] top.tb_alu_top.a[3] top.tb_alu_top.a[2] top.tb_alu_top.a[1] top.tb_alu_top.a[0]
+@28
+top.tb_alu_top.dut.clk
+top.tb_alu_top.dut.rst
+top.tb_alu_top.dut.zero
+top.tb_alu_top.dut.carry
+top.tb_alu_top.dut.overflow
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,13 @@
+# GHDL generated files
+work-obj*.cf
+*.o
+*.cf
+*.exe
+
+# Simulation outputs (uncomment if you do not want to track waveforms)
+# simulation/*.ghw
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
